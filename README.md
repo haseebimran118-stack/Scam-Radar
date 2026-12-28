@@ -169,3 +169,8 @@ Scam Radar is an educational threat intelligence and URL analysis project. Do no
 The backend, frontend dashboard, database integration, URL checker, and automated tests have been implemented and tested.
 
 The project is designed to support future improvements in malicious URL analysis and threat intelligence.
+## project colaborators
+SAAD RASOOL
+HASEEB IMRAN
+HUSSAIN AHAMMAD MADNI
+MUHAMMAD SUFYAN
