@@ -38,6 +38,7 @@ def run_pipeline():
 
     # 3. Validate URLhaus records
     valid_records, rejected_records = validate_records(records)
+    valid_records = list({r["url"]: r for r in valid_records}.values())
 
     print(f"Valid URLhaus records: {len(valid_records)}")
     print(f"Rejected URLhaus records: {len(rejected_records)}")
