@@ -1,0 +1,46 @@
+name: Update live data
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-live-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      URLHAUS_AUTH_KEY: ${{ secrets.URLHAUS_AUTH_KEY }}
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Check secrets
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$URLHAUS_AUTH_KEY" ]; then
+            echo "::error::DATABASE_URL ya URLHAUS_AUTH_KEY secret set nahi hai."
+            exit 1
+          fi
+          case "$DATABASE_URL" in
+            postgresql*) ;;
+            *) echo "::error::DATABASE_URL postgresql:// se shuru hona chahiye."; exit 1 ;;
+          esac
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run pipeline
+        run: python run_pipeline.py
