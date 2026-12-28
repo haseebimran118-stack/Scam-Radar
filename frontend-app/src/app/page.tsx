@@ -871,7 +871,7 @@ export default function Home() {
           {activePage === "Database" && renderDatabase()}
 
           <footer className="mt-10 text-center text-xs text-slate-500">
-            Scam Radar Â© 2026 â€” Malicious URL Intelligence Platform
+            Scam Radar © 2026 — Malicious URL Intelligence Platform
           </footer>
         </section>
       </div>
